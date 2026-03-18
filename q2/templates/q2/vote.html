@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Review Vote</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 22px;
+        }
+        .vote-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .vote-option label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .vote-option input[type="radio"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+        .percentage {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 18px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result-message {
+            text-align: center;
+            color: #28a745;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .vote-again {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .vote-again a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .vote-again a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>How is the book ASP.NET with C# by Vipul Prakashan?</h1>
+        
+        {% if voted %}
+            <p class="result-message">Thank you for voting!</p>
+            <div class="vote-option">
+                <label>i) Good</label>
+                <span class="percentage">{{ percentages.good }}%</span>
+            </div>
+            <div class="vote-option">
+                <label>ii) Satisfactory</label>
+                <span class="percentage">{{ percentages.satisfactory }}%</span>
+            </div>
+            <div class="vote-option">
+                <label>iii) Bad</label>
+                <span class="percentage">{{ percentages.bad }}%</span>
+            </div>
+            <div class="vote-again">
+                <a href="{% url 'vote' %}">Vote Again</a>
+            </div>
+        {% else %}
+            <form method="POST" action="{% url 'vote' %}">
+                {% csrf_token %}
+                <div class="vote-option">
+                    <label>
+                        <input type="radio" name="choice" value="good" required>
+                        i) Good
+                    </label>
+                </div>
+                <div class="vote-option">
+                    <label>
+                        <input type="radio" name="choice" value="satisfactory">
+                        ii) Satisfactory
+                    </label>
+                </div>
+                <div class="vote-option">
+                    <label>
+                        <input type="radio" name="choice" value="bad">
+                        iii) Bad
+                    </label>
+                </div>
+                <button type="submit">VOTE</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
